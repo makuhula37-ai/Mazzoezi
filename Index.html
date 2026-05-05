@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Geometry Explorer | Form One Maths</title>
+  <!-- Google Fonts & simple styling reset -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(145deg, #f7f9fc 0%, #eef2f5 100%);
+      color: #1a2c3e;
+      line-height: 1.5;
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    /* header section */
+    .hero {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero h1 {
+      font-size: 2.6rem;
+      background: linear-gradient(135deg, #1E5A7D, #2E8B57);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.01em;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      color: #2c5368;
+      max-width: 700px;
+      margin: 0 auto;
+      background: rgba(255,255,240,0.7);
+      backdrop-filter: blur(2px);
+      padding: 0.5rem 1rem;
+      border-radius: 60px;
+      display: inline-block;
+    }
+
+    /* card grid for lessons */
+    .lessons-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.8rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.9);
+      backdrop-filter: blur(2px);
+      border-radius: 2rem;
+      padding: 1.5rem;
+      box-shadow: 0 20px 35px -12px rgba(0,0,0,0.1);
+      transition: transform 0.2s ease, box-shadow 0.2s;
+      border: 1px solid rgba(255,255,255,0.5);
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 28px 40px -16px rgba(0,0,0,0.15);
+    }
+
+    .card h2 {
+      font-size: 1.7rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+      border-left: 5px solid #2E8B57;
+      padding-left: 1rem;
+      color: #0f3b2c;
+    }
+
+    .shape-badge {
+      display: inline-block;
+      background: #E9F4E8;
+      padding: 0.2rem 0.8rem;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #1e6b3b;
+      margin-bottom: 1rem;
+    }
+
+    .formula {
+      background: #f0f4f9;
+      border-left: 4px solid #2E8B57;
+      padding: 0.6rem 1rem;
+      border-radius: 20px;
+      font-family: 'Courier New', monospace;
+      font-weight: 600;
+      margin: 1rem 0;
+      font-size: 1rem;
+      display: inline-block;
+    }
+
+    .explanation {
+      margin: 1rem 0;
+      font-size: 0.95rem;
+      color: #2c3e44;
+    }
+
+    .interactive-area {
+      margin-top: 1rem;
+      background: #ffffffcc;
+      border-radius: 1.5rem;
+      padding: 0.8rem;
+    }
+
+    .slider-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-bottom: 0.3rem;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      margin: 0.5rem 0;
+    }
+
+    .dynamic-value {
+      font-weight: 700;
+      color: #1E5A7D;
+    }
+
+    canvas {
+      display: block;
+      margin: 1rem auto 0.5rem;
+      background: #ffffff;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+      width: 100%;
+      height: auto;
+      background: #fefefe;
+    }
+
+    /* angle visualisation special */
+    .angle-vis {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .angle-canvas-box {
+      flex: 2;
+      min-width: 150px;
+    }
+
+    .angle-desc {
+      flex: 1;
+      background: #eef3fa;
+      border-radius: 24px;
+      padding: 0.8rem;
+    }
+
+    hr {
+      margin: 2rem 0;
+      border: none;
+      height: 2px;
+      background: linear-gradient(to right, #c0dfd9, transparent);
+    }
+
+    .quiz-section {
+      background: white;
+      border-radius: 2rem;
+      padding: 1.8rem;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+      margin-top: 1rem;
+    }
+
+    .quiz-question {
+      font-weight: 700;
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .quiz-btn {
+      background: #eef2f5;
+      border: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 40px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.1s;
+      font-family: inherit;
+    }
+
+    .quiz-btn:hover {
+      background: #d0e2e8;
+      transform: scale(0.98);
+    }
+
+    .quiz-feedback {
+      margin-top: 1rem;
+      padding: 0.6rem;
+      border-radius: 28px;
+      font-weight: 500;
+    }
+
+    .correct {
+      background: #c8f0d1;
+      color: #0a4b2a;
+    }
+
+    .wrong {
+      background: #ffe0db;
+      color: #aa2e1c;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 3rem;
+      font-size: 0.8rem;
+      color: #5f7f8c;
+    }
+
+    @media (max-width: 760px) {
+      .hero h1 { font-size: 1.9rem; }
+      .angle-vis { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="hero">
+    <h1>📐 Geometry Studio</h1>
+    <p>🎓 Form One • Points, Lines, Shapes & Angles • Hands-on learning</p>
+  </div>
+
+  <!-- 3 main interactive cards: shapes, angles, formulas -->
+  <div class="lessons-grid">
+    <!-- CARD 1: Rectangle area & perimeter explorer -->
+    <div class="card">
+      <div class="shape-badge">📏 RECTANGLE · AREA & PERIMETER</div>
+      <h2>▯ Rectangle Explorer</h2>
+      <div class="explanation">
+        A rectangle has length (l) and width (w). <br>
+        <strong>Area = length × width</strong> &nbsp;|&nbsp; 
+        <strong>Perimeter = 2 × (length + width)</strong>
+      </div>
+      <div class="interactive-area">
+        <div class="slider-label">
+          <span>📏 Length: <span id="lengthVal" class="dynamic-value">6</span> cm</span>
+          <span>📐 Width: <span id="widthVal" class="dynamic-value">4</span> cm</span>
+        </div>
+        <input type="range" id="lengthSlider" min="2" max="12" step="0.5" value="6">
+        <input type="range" id="widthSlider" min="2" max="10" step="0.5" value="4" style="margin-top: 0.2rem;">
+        <canvas id="rectCanvas" width="280" height="200" style="width:100%; height:auto; max-width:280px; background:#fef5e8;"></canvas>
+        <div style="display: flex; justify-content: space-between; margin-top: 0.5rem;">
+          <span>📦 <strong>Area:</strong> <span id="areaDisplay">24</span> cm²</span>
+          <span>🔲 <strong>Perimeter:</strong> <span id="perimDisplay">20</span> cm</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 2: Triangle types & angle sum (interactive angle sum demo) -->
+    <div class="card">
+      <div class="shape-badge">🔺 TRIANGLE · ANGLE SUM PROPERTY</div>
+      <h2>△ Angle Sum = 180°</h2>
+      <div class="explanation">
+        In any triangle, the three interior angles always add up to <strong>180 degrees</strong>.<br>
+        Move the vertices? Here we adjust one base angle — the third angle automatically updates.
+      </div>
+      <div class="interactive-area">
+        <div class="slider-label">
+          <span>∠ A (base left): <span id="angleAVal">50</span>°</span>
+          <span>∠ B (base right): <span id="angleBVal">70</span>°</span>
+        </div>
+        <input type="range" id="angleASlider" min="20" max="140" step="1" value="50">
+        <input type="range" id="angleBSlider" min="20" max="140" step="1" value="70">
+        <div style="background:#eef1f5; border-radius: 20px; padding: 0.5rem; margin: 0.8rem 0; text-align: center;">
+          <span>✨ ∠ C = <strong id="angleCText">60</strong>° &nbsp;&nbsp; → &nbsp; Sum = <strong id="sumAngleText">180</strong>°</span>
+        </div>
+        <canvas id="triangleCanvas" width="300" height="180" style="width:100%; max-width:300px; background:#fdf8f0; border-radius: 18px;"></canvas>
+        <p class="explanation" style="font-size:0.8rem; margin-top: 0.5rem;">👆 Drag sliders: The third angle changes to keep total 180°!</p>
+      </div>
+    </div>
+
+    <!-- CARD 3: Circle basics: radius, diameter and circumference -->
+    <div class="card">
+      <div class="shape-badge">⚪ CIRCLE · RADIUS & CIRCUMFERENCE</div>
+      <h2>○ Circle Explorer</h2>
+      <div class="explanation">
+        The distance from center to edge is the <strong>radius (r)</strong>.<br>
+        Diameter = 2 × r &nbsp;|&nbsp; Circumference = 2πr ≈ 2 × 3.14 × r
+      </div>
+      <div class="interactive-area">
+        <div class="slider-label">
+          <span>📏 Radius: <span id="radiusVal">4</span> cm</span>
+          <span>📐 Diameter: <span id="diameterVal">8</span> cm</span>
+        </div>
+        <input type="range" id="radiusSlider" min="1" max="10" step="0.5" value="4">
+        <canvas id="circleCanvas" width="200" height="200" style="width:100%; max-width:200px; background:#f8f6f0; border-radius:50%; display:block; margin:0.5rem auto;"></canvas>
+        <div style="text-align: center; margin-top: 0.5rem;">
+          <span class="formula" style="background:#e8f0fe;">📐 Circumference ≈ <span id="circumVal">25.13</span> cm</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Additional angle types visual: acute, right, obtuse -->
+  <div class="card" style="margin-bottom: 2rem;">
+    <div class="shape-badge">📐 ANGLE TYPES · ACUTE · RIGHT · OBTUSE</div>
+    <h2>🎯 Understanding Angles</h2>
+    <div class="angle-vis">
+      <div class="angle-canvas-box">
+        <canvas id="angleTypeCanvas" width="280" height="160" style="width:100%; max-width:280px; background:#fff7ef; border-radius: 18px;"></canvas>
+        <div style="margin-top: 0.3rem; text-align: center;">
+          <span id="angleTypeDesc" style="font-weight:600;">Acute angle (40°)</span>
+        </div>
+      </div>
+      <div class="angle-desc">
+        <p>🔹 <strong>Acute:</strong> less than 90°<br>
+        🔸 <strong>Right:</strong> exactly 90°<br>
+        🔹 <strong>Obtuse:</strong> greater than 90° but less than 180°</p>
+        <div class="slider-label">
+          <span>Adjust angle: <span id="demoAngleValue">40</span>°</span>
+        </div>
+        <input type="range" id="demoAngleSlider" min="10" max="170" step="1" value="40">
+        <p style="font-size:0.8rem; margin-top: 0.5rem;">💡 Move the slider to see how the angle opens!</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Quiz: Test your geometry knowledge -->
+  <div class="quiz-section">
+    <h2 style="margin-bottom: 0.75rem;">🧠 Quick Geometry Quiz (Form One)</h2>
+    <div class="quiz-question" id="quizQuestion">What is the formula for the area of a rectangle?</div>
+    <div class="quiz-options" id="quizOptions"></div>
+    <div class="quiz-feedback" id="quizFeedback"></div>
+    <button id="nextQuizBtn" style="margin-top: 1rem; background:#2E8B57; border:none; padding:0.6rem 1.5rem; border-radius:40px; color:white; font-weight:bold; cursor:pointer;">⟳ Next Question</button>
+  </div>
+
+  <footer>
+    🌟 Explore, slide, and learn — Geometry is all around! | Form 1 Maths • Points, Lines, Angles & Shapes
+  </footer>
+</div>
+
+<script>
+  (function() {
+    // --------------------------------------------------------------
+    // 1) RECTANGLE dynamic draw + calculate area/perimeter
+    const lengthSlider = document.getElementById('lengthSlider');
+    const widthSlider = document.getElementById('widthSlider');
+    const lengthValSpan = document.getElementById('lengthVal');
+    const widthValSpan = document.getElementById('widthVal');
+    const areaSpan = document.getElementById('areaDisplay');
+    const perimSpan = document.getElementById('perimDisplay');
+    const rectCanvas = document.getElementById('rectCanvas');
+    const ctxRect = rectCanvas.getContext('2d');
+
+    function drawRectangle(l, w) {
+      const widthCanvas = rectCanvas.clientWidth;
+      const heightCanvas = rectCanvas.clientHeight;
+      rectCanvas.width = 280;
+      rectCanvas.height = 200;
+      const scaleX = (rectCanvas.width - 40) / Math.max(l, 0.1);
+      const scaleY = (rectCanvas.height - 40) / Math.max(w, 0.1);
+      const factor = Math.min(scaleX, scaleY, 4);
+      const drawW = l * factor;
+      const drawH = w * factor;
+      const startX = (rectCanvas.width - drawW) / 2;
+      const startY = (rectCanvas.height - drawH) / 2;
+      ctxRect.clearRect(0, 0, rectCanvas.width, rectCanvas.height);
+      ctxRect.fillStyle = '#cbe6fe';
+      ctxRect.fillRect(startX, startY, drawW, drawH);
+      ctxRect.strokeStyle = '#1f6390';
+      ctxRect.lineWidth = 2;
+      ctxRect.strokeRect(startX, startY, drawW, drawH);
+      ctxRect.fillStyle = '#2c5368';
+      ctxRect.font = 'bold 12px "Inter"';
+      ctxRect.fillText(`l = ${l.toFixed(1)} cm`, startX + 5, startY - 5);
+      ctxRect.fillText(`w = ${w.toFixed(1)} cm`, startX + 5, startY + drawH - 8);
+    }
+
+    function updateRectangle() {
+      let l = parseFloat(lengthSlider.value);
+      let w = parseFloat(widthSlider.value);
+      lengthValSpan.innerText = l.toFixed(1);
+      widthValSpan.innerText = w.toFixed(1);
+      let area = l * w;
+      let perimeter = 2 * (l + w);
+      areaSpan.innerText = area.toFixed(2);
+      perimSpan.innerText = perimeter.toFixed(2);
+      drawRectangle(l, w);
+    }
+    lengthSlider.addEventListener('input', updateRectangle);
+    widthSlider.addEventListener('input', updateRectangle);
+    updateRectangle();
+
+    // --------------------------------------------------------------
+    // 2) TRIANGLE ANGLE SUM (with adjustable angles A and B, auto C)
+    const angleASlider = document.getElementById('angleASlider');
+    const angleBSlider = document.getElementById('angleBSlider');
+    const angleASpan = document.getElementById('angleAVal');
+    const angleBSpan = document.getElementById('angleBVal');
+    const angleCSpan = document.getElementById('angleCText');
+    const sumSpan = document.getElementById('sumAngleText');
+    const triCanvas = document.getElementById('triangleCanvas');
+    const ctxTri = triCanvas.getContext('2d');
+
+    function drawTriangle(angleAdeg, angleBdeg) {
+      const angleCdeg = 180 - angleAdeg - angleBdeg;
+      if (angleCdeg <= 0) {
+        // invalid triangle case: still draw warning text
+        ctxTri.clearRect(0, 0, triCanvas.width, triCanvas.height);
+        ctxTri.fillStyle = '#eeddcc';
+        ctxTri.fillRect(0, 0, triCanvas.width, triCanvas.height);
+        ctxTri.fillStyle = '#b33';
+        ctxTri.font = '12px "Inter"';
+        ctxTri.fillText('⚠️ Angles must sum to 180°', 20, 90);
+        return;
+      }
+      // convert degrees to radians
+      const Arad = angleAdeg * Math.PI / 180;
+      const Brad = angleBdeg * Math.PI / 180;
+      const Crad = angleCdeg * Math.PI / 180;
+      // side lengths proportional to opposite angles (just for visual)
+      // choose base length fixed 180px, compute height using law of sines
+      let base = 180;
+      // height from vertex C: using angle A and side c? easier: coordinate approach
+      // Place points: A(50, 140), B(50+base, 140), find C intersection
+      const Ax = 50, Ay = 150;
+      const Bx = Ax + base, By = 150;
+      // we know angles at A and B, compute direction vectors for lines from A and B
+      // line from A with known angle A (from base AB)
+      let angleAradPos = Math.PI - Arad;  // interior angle at A between AB and AC
+      let dirAx = Math.cos(angleAradPos);
+      let dirAy = -Math.sin(angleAradPos);
+      // line from B with angle B (from BA direction)
+      let angleB_radPos = Brad; // angle at B between BA and BC (BA direction vector is (-1,0))
+      let dirBx = -Math.cos(angleB_radPos);
+      let dirBy = -Math.sin(angleB_radPos);
+      // find intersection C = A + t * dirA = B + s * dirB
+      let denom = dirAx * dirBy - dirAy * dirBx;
+      if (Math.abs(denom) < 1e-5) {
+        ctxTri.clearRect(0, 0, triCanvas.width, triCanvas.height);
+        return;
+      }
+      let t = ((Bx - Ax) * dirBy - (By - Ay) * dirBx) / denom;
+      let Cx = Ax + t * dirAx;
+      let Cy = Ay + t * dirAy;
+      // draw
+      ctxTri.clearRect(0, 0, triCanvas.width, triCanvas.height);
+      ctxTri.fillStyle = '#faf0e1';
+      ctxTri.fillRect(0, 0, triCanvas.width, triCanvas.height);
+      ctxTri.beginPath();
+      ctxTri.moveTo(Ax, Ay);
+      ctxTri.lineTo(Bx, By);
+      ctxTri.lineTo(Cx, Cy);
+      ctxTri.closePath();
+      ctxTri.fillStyle = '#cbe0d9';
+      ctxTri.fill();
+      ctxTri.strokeStyle = '#2d6a4f';
+      ctxTri.lineWidth = 2;
+      ctxTri.stroke();
+      ctxTri.fillStyle = '#1f4f3a';
+      ctxTri.font = 'bold 11px "Inter"';
+      ctxTri.fillText(`A: ${angleAdeg.toFixed(0)}°`, Ax-18, Ay-8);
+      ctxTri.fillText(`B: ${angleBdeg.toFixed(0)}°`, Bx+5, By-8);
+      ctxTri.fillText(`C: ${angleCdeg.toFixed(0)}°`, Cx-8, Cy-8);
+    }
+
+    function updateTriangle() {
+      let a = parseFloat(angleASlider.value);
+      let b = parseFloat(angleBSlider.value);
+      let c = 180 - a - b;
+      if (c <= 0) {
+        c = 0.1;
+        angleASlider.value = Math.min(140, a);
+        angleBSlider.value = 180 - a - 1;
+        a = parseFloat(angleASlider.value);
+        b = parseFloat(angleBSlider.value);
+        c = 180 - a - b;
+      }
+      angleASpan.innerText = a;
+      angleBSpan.innerText = b;
+      angleCSpan.innerText = c.toFixed(1);
+      sumSpan.innerText = (a+b+c).toFixed(1);
+      drawTriangle(a, b);
+    }
+    angleASlider.addEventListener('input', function() {
+      let a = parseFloat(angleASlider.value);
+      let b = parseFloat(angleBSlider.value);
+      let maxB = 180 - a - 1;
+      if (b > maxB) angleBSlider.value = maxB;
+      updateTriangle();
+    });
+    angleBSlider.addEventListener('input', function() {
+      let a = parseFloat(angleASlider.value);
+      let b = parseFloat(angleBSlider.value);
+      let maxA = 180 - b - 1;
+      if (a > maxA) angleASlider.value = maxA;
+      updateTriangle();
+    });
+    updateTriangle();
+
+    // --------------------------------------------------------------
+    // 3) CIRCLE interactivity
+    const radiusSlider = document.getElementById('radiusSlider');
+    const radiusSpan = document.getElementById('radiusVal');
+    const diameterSpan = document.getElementById('diameterVal');
+    const circumSpan = document.getElementById('circumVal');
+    const circleCanvas = document.getElementById('circleCanvas');
+    const ctxCirc = circleCanvas.getContext('2d');
+
+    function drawCircle(r) {
+      circleCanvas.width = 200;
+      circleCanvas.height = 200;
+      ctxCirc.clearRect(0, 0, 200, 200);
+      ctxCirc.fillStyle = '#fff4e6';
+      ctxCirc.fillRect(0, 0, 200, 200);
+      const centerX = 100, centerY = 100;
+      const radiusPx = Math.min(r * 8, 95);
+      ctxCirc.beginPath();
+      ctxCirc.arc(centerX, centerY, radiusPx, 0, 2 * Math.PI);
+      ctxCirc.fillStyle = '#ffe0b5';
+      ctxCirc.fill();
+      ctxCirc.strokeStyle = '#e07c2c';
+      ctxCirc.lineWidth = 2.5;
+      ctxCirc.stroke();
+      ctxCirc.beginPath();
+      ctxCirc.moveTo(centerX, centerY);
+      ctxCirc.lineTo(centerX + radiusPx, centerY);
+      ctxCirc.strokeStyle = '#c25d1a';
+      ctxCirc.lineWidth = 1.8;
+      ctxCirc.stroke();
+      ctxCirc.fillStyle = '#b45118';
+      ctxCirc.font = 'bold 10px "Inter"';
+      ctxCirc.fillText(`r = ${r.toFixed(1)} cm`, centerX + 5, centerY - 5);
+    }
+
+    function updateCircle() {
+      let r = parseFloat(radiusSlider.value);
+      radiusSpan.innerText = r.toFixed(1);
+      let diam = 2 * r;
+      diameterSpan.innerText = diam.toFixed(2);
+      let circum = 2 * Math.PI * r;
+      circumSpan.innerText = circum.toFixed(2);
+      drawCircle(r);
+    }
+    radiusSlider.addEventListener('input', updateCircle);
+    updateCircle();
+
+    // --------------------------------------------------------------
+    // 4) Angle types demonstration (acute, right, obtuse)
+    const demoSlider = document.getElementById('demoAngleSlider');
+    const demoAngleSpan = document.getElementById('demoAngleValue');
+    const angleTypeDesc = document.getElementById('angleTypeDesc');
+    const angleTypeCanvas = document.getElementById('angleTypeCanvas');
+    const ctxAngle = angleTypeCanvas.getContext('2d');
+
+    function drawAngleDemo(deg) {
+      angleTypeCanvas.width = 280;
+      angleTypeCanvas.height = 160;
+      ctxAngle.clearRect(0, 0, angleTypeCanvas.width, angleTypeCanvas.height);
+      ctxAngle.fillStyle = '#fff7ef';
+      ctxAngle.fillRect(0, 0, angleTypeCanvas.width, angleTypeCanvas.height);
+      let centerX = 80, centerY = 130;
+      let radiusArm = 90;
+      let rad = deg * Math.PI / 180;
+      let endX = centerX + radiusArm * Math.cos(rad);
+      let endY = centerY - radiusArm * Math.sin(rad);
+      // horizontal ray
+      ctxAngle.beginPath();
+      ctxAngle.moveTo(centerX, centerY);
+      ctxAngle.lineTo(centerX + radiusArm, centerY);
+      ctxAngle.strokeStyle = '#1f6390';
+      ctxAngle.lineWidth = 2;
+      ctxAngle.stroke();
+      // second ray
+      ctxAngle.beginPath();
+      ctxAngle.moveTo(centerX, centerY);
+      ctxAngle.lineTo(endX, endY);
+      ctxAngle.stroke();
+      // arc
+      ctxAngle.beginPath();
+      let arcRadius = 40;
+      let startAngle = 0;
+      let endAngleRad = rad;
+      ctxAngle.arc(centerX, centerY, arcRadius, 0, endAngleRad, false);
+      ctxAngle.lineWidth = 1.5;
+      ctxAngle.strokeStyle = "#c9772e";
+      ctxAngle.stroke();
+      ctxAngle.fillStyle = "#cc7b2b";
+      ctxAngle.font = "bold 13px Inter";
+      ctxAngle.fillText(`${deg}°`, centerX + 20, centerY - 20);
+      // description
+      if (deg < 90) angleTypeDesc.innerText = `Acute angle (${deg}°)`;
+      else if (Math.abs(deg - 90) < 0.5) angleTypeDesc.innerText = `Right angle (90°)`;
+      else angleTypeDesc.innerText = `Obtuse angle (${deg}°)`;
+    }
+
+    function updateAngleDemo() {
+      let deg = parseFloat(demoSlider.value);
+      demoAngleSpan.innerText = deg;
+      drawAngleDemo(deg);
+    }
+    demoSlider.addEventListener('input', updateAngleDemo);
+    updateAngleDemo();
+
+    // --------------------------------------------------------------
+    // QUIZ bank
+    const quizBank = [
+      { q: "What is the formula for the area of a rectangle?", options: ["l × w", "2(l + w)", "l + w", "l × l"], correct: 0 },
+      { q: "The sum of interior angles in any triangle is ______ degrees.", options: ["90", "180", "270", "360"], correct: 1 },
+      { q: "What do we call an angle that is exactly 90°?", options: ["Acute", "Obtuse", "Right angle", "Straight angle"], correct: 2 },
+      { q: "If a circle has a radius of 5 cm, what is its diameter?", options: ["5 cm", "10 cm", "15 cm", "2.5 cm"], correct: 1 },
+      { q: "What is the perimeter of a rectangle with length 8 cm and width 3 cm?", options: ["24 cm", "22 cm", "11 cm", "16 cm"], correct: 1 }
+    ];
+    let currentQuiz = 0;
+    const quizQuestionDiv = document.getElementById('quizQuestion');
+    const quizOptionsDiv = document.getElementById('quizOptions');
+    const quizFeedbackDiv = document.getElementById('quizFeedback');
+    const nextBtn = document.getElementById('nextQuizBtn');
+
+    function loadQuiz(index) {
+      const item = quizBank[index % quizBank.length];
+      quizQuestionDiv.innerText = item.q;
+      quizOptionsDiv.innerHTML = '';
+      item.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.innerText = opt;
+        btn.classList.add('quiz-btn');
+        btn.addEventListener('click', () => {
+          if (idx === item.correct) {
+            quizFeedbackDiv.innerHTML = '✅ Correct! Great job!';
+            quizFeedbackDiv.className = 'quiz-feedback correct';
+          } else {
+            quizFeedbackDiv.innerHTML = `❌ Oops! The correct answer is: ${item.options[item.correct]}. Keep learning!`;
+            quizFeedbackDiv.className = 'quiz-feedback wrong';
+          }
+        });
+        quizOptionsDiv.appendChild(btn);
+      });
+      quizFeedbackDiv.innerHTML = '📌 Click an answer above';
+      quizFeedbackDiv.className = 'quiz-feedback';
+    }
+    function nextQuiz() {
+      currentQuiz = (currentQuiz + 1) % quizBank.length;
+      loadQuiz(currentQuiz);
+    }
+    loadQuiz(0);
+    nextBtn.addEventListener('click', nextQuiz);
+  })();
+</script>
+</body>
+</html>
